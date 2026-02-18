@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<title>Original</title>
+	<link rel="stylesheet" href="normalize.css">
+	<link rel="stylesheet" href="08 - selectores.css">
+	<script src="modernizr-custom.js"></script>
+
+	<style>
+		:root {
+			font-size: 16px;
+		}
+
+		/* 1.Botón con hover */
+		.boton-hover {
+			background-color: #3498db;
+			color: white;
+			padding: 10px 20px;
+			border: 2px solid #2980b9;
+			cursor: pointer;
+			transition: 0.3s;
+		}
+
+		.boton-hover:hover {
+			background-color: #2c3e50;
+		}
+
+		/* 3.Bordes con medidas absolutas */
+		header {
+			border: 8px solid rgb(114, 119, 229); /* px */
+		}
+
+		article {
+			border: 0.3in solid rgb(60, 87, 207); /* pulgadas */
+		}
+
+		#grisaceo {
+			border: 5mm dotted gray; /* mm punteado */
+		}
+
+		/* 4.Clase grande */
+		.grande {
+			font-size: 2em;
+		}
+
+		/* 5.Span azul */
+		.azul {
+			color: blue;
+			font-weight: bold;
+		}
+
+		/* 7.Selectores */
+
+		p + p { color: #555; }
+		div + p { font-weight: bold; }
+		div > p { color: darkgreen; }
+		p#azul { color: blue; }
+		p ~ p { text-decoration: underline; }
+		h2[title ~= "otro"] { background: rgb(129, 205, 235); }
+		h2[lang |= "es"] { border-left: 5px solid rgb(37, 5, 103); }
+		[title] { cursor: help; }
+
+	</style>
+</head>
+
+<body>
+
+	<header>
+		<div>
+			<h2 title="main cabecera otro" class="grande">
+				Titulo secundario en cabecera
+			</h2>
+		</div>
+	</header>
+
+	<h2 lang="es-MX">Titulo Secundario 2</h2>
+	<h2 title="otro">Titulo Secundario</h2>
+	<h2 lang="es-ES">Titulo Terciario</h2>
+
+	<!-- 1.Botón -->
+	<button class="boton-hover">Pasa el mouse aquí</button>
+
+	<p>Texto de prueba</p>
+	<p>Texto de prueba</p>
+	<p id="azul">Texto de prueba</p>
+	<p>Texto de prueba</p>
+	<p>Texto de prueba</p>
+
+	<p class="prueba grande">Texto con clase</p>
+	<p class="prueba">Texto con clase</p>
+
+	<div>
+		<article>
+			<p class="prueba grande">Texto con clase</p>
+			<p class="rojo naranja" id="grisaceo">
+				Texto con clase y 
+				<span class="azul">lorem ipsum en azul</span>
+			</p>
+			<p class="prueba">Texto con clase</p>
+		</article>
+	</div>
+
+	<p>Hola</p>
+
+	<!-- 2. Medidas relativas -->
+	<section>
+		<h3>Medidas Relativas</h3>
+		<p>
+			em: depende del tamaño de fuente del elemento padre y puede acumularse.
+			<br>rem: depende únicamente del tamaño de fuente del elemento raíz (html).
+			<br>ex: depende de la altura de la letra "x" de la fuente.
+			<br>%: es relativo al tamaño del contenedor padre.
+		</p>
+	</section>
+
+	<!-- 6.Modelo de caja -->
+	<section>
+		<h3>Modelo de Caja</h3>
+		<p>
+			El modelo de caja en CSS está compuesto por:
+			<br><strong>Content:</strong> contenido del elemento.
+			<br><strong>Padding:</strong> espacio interno entre contenido y borde.
+			<br><strong>Border:</strong> borde que rodea el padding.
+			<br><strong>Margin:</strong> espacio externo que separa elementos.
+		</p>
+	</section>
+
+	<!-- 7.Selectores -->
+	<section>
+		<h3>Selectores utilizados</h3>
+		<p>
+			p + p : selecciona el párrafo inmediatamente siguiente.
+			<br>div + p : selecciona un p inmediatamente después de un div.
+			<br>div > p : selecciona hijos directos.
+			<br>p#azul : selecciona el p con id azul.
+			<br>p ~ p : selecciona todos los p hermanos posteriores.
+			<br>h2[title ~= "otro"] : cuando title contiene la palabra "otro".
+			<br>h2[lang |= "es"] : cuando el atributo lang comienza con "es".
+			<br>[title] :cualquier elemento que tenga atributo title.
+		</p>
+	</section>
+
+</body>
+</html>
